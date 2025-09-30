@@ -1,0 +1,77 @@
+[
+    {
+        "label": "Image",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "letter",
+        "importPath": "reportlab.lib.pagesizes",
+        "description": "reportlab.lib.pagesizes",
+        "isExtraImport": true,
+        "detail": "reportlab.lib.pagesizes",
+        "documentation": {}
+    },
+    {
+        "label": "canvas",
+        "importPath": "reportlab.pdfgen",
+        "description": "reportlab.pdfgen",
+        "isExtraImport": true,
+        "detail": "reportlab.pdfgen",
+        "documentation": {}
+    },
+    {
+        "label": "Tk",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "askopenfilenames",
+        "importPath": "tkinter.filedialog",
+        "description": "tkinter.filedialog",
+        "isExtraImport": true,
+        "detail": "tkinter.filedialog",
+        "documentation": {}
+    },
+    {
+        "label": "askdirectory",
+        "importPath": "tkinter.filedialog",
+        "description": "tkinter.filedialog",
+        "isExtraImport": true,
+        "detail": "tkinter.filedialog",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "jpg_to_pdf",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def jpg_to_pdf(image_paths, output_pdf_path):\n    c = canvas.Canvas(output_pdf_path, pagesize=letter)\n    page_width, page_height = letter\n    for image_path in image_paths:\n        try:\n            img = Image.open(image_path)\n            if img.mode != \"RGB\":\n                img = img.convert(\"RGB\")\n            img_width, img_height = img.size\n            scale = min(page_width / img_width, page_height / img_height)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "image_files",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "image_files = askopenfilenames(title=\"Select JPG images\", filetypes=[(\"JPEG files\", \"*.jpg;*.jpeg\")])\nif not image_files:\n    print(\"No images selected.\")\nelse:\n    # Step 2: Select folder to save the PDF\n    output_folder = askdirectory(title=\"Select folder to save PDF\")\n    if not output_folder:\n        print(\"No folder selected. Exiting...\")\n        exit()\n    # Step 3: Ask for PDF filename",
+        "detail": "main",
+        "documentation": {}
+    }
+]
